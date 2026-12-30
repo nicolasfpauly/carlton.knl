@@ -16,24 +16,12 @@ A synth for the original OP-1 running Hundekraft 3.4 beta 30. A single oscillato
 
 | Encoder | Turn | Shift + turn |
 | --- | --- | --- |
-| Blue | Cutoff · ripple | Saw to pulse · tilt |
-| Green | Resonance · brace angle | Sub octave · rail width |
-| White | Filter envelope depth · height | Noise · sliding panels |
-| Orange | Filter decay · feet and ring | Glide · ring position |
+| Blue | Filter cutoff | Sawtooth / pulse blend |
+| Green | Resonance | Sub oscillator level |
+| White | Filter envelope depth | White noise level |
+| Orange | Filter decay | Glide time |
 
 Try mono in T2 for bass lines. Start with stock portamento at zero. Bring the cutoff up slowly, then add resonance. For the cleanest test of amplitude, turn filter envelope depth down and use the T2 ADSR.
-
-## Development
-
-0.1.7 draws six original signal shapes on the sliding noise panels. Hold Shift and turn the white encoder to bring them in from the edges. Audio and presets are unchanged. The detail below shows the earlier horizontal rail correction.
-
-![Green rail end detail](images/Carlton-0.1.5-rails.png)
-
-- [Source, build and test notes](carlton/README.md) · [Checksums](SHA256SUMS) · [Individual sounds](synth/carlton)
-- [Browser study](prototype/index.html) · Open index.html locally with the other prototype files alongside it. The Web Audio approximation has its own amplitude response.
-- [Archive](archive) · Builds and sources from 0.1.0 to 0.1.6, motion studies and the original 09 prototype.
-
-Host checks cover loader consistency, display geometry, dry audio and patch structure. Timing, processor load, T2 and the full effects chain still need testing on the instrument.
 
 ## Credits
 
