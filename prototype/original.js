@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s),cn=$('canvas'),g=cn.getContext('2d'),C=['#5
 let AC,osc=[],mix=[],gate,filters,noise,playing=-1,env=0,start=-1000,oct=0,hold=false,lock=false,press=false,used=false,shifted=()=>lock||press,grain=[]
 const im=new Image()
 
-im.src='noise106.png'
+im.src='noise107.png'
 let drag=init.slice(),pos=init.slice(),clock=performance.now()
 function motion(){
  const now=performance.now(),dt=Math.max(1,Math.min(100,now-clock))
@@ -17,7 +17,7 @@ function motion(){
 function panels(){
  if(!im.naturalWidth||!pos[6])return
  const t=1-pos[6]
- for(let [sx,sy,x,y,w,h,dx,dy] of [[16,48,0,48,39,112,-39,13],[9,10,9,0,94,18,0,-18],[224,18,246,0,74,38,30,-38]]){
+ for(let [sx,sy,x,y,w,h,dx,dy] of [[0,48,0,48,39,112,-39,13],[9,0,9,0,94,18,0,-18],[246,0,246,0,74,38,30,-38]]){
    g.drawImage(im,sx,sy,w,h,x+Math.round(dx*t),y+Math.round(dy*t),w,h)
  }
 }

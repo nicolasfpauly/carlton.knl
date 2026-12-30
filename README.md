@@ -4,7 +4,7 @@ A synth for the original OP-1 running Hundekraft 3.4 beta 30. A single oscillato
 
 <img src="images/carlton.gif" width="640" alt="Carlton screen simulation showing the noise panels sliding in and the blue rail turning into a wave">
 
-**0.1.6 · experimental** · [Plugin ZIP](dist/Carlton-0.1.6-KNL.zip?raw=true) · [carlton.knl](dist/carlton.knl?raw=true) · [Ten presets](dist/Carlton-10-Presets.zip?raw=true) · [Source ZIP](dist/Carlton-0.1.6-source.zip?raw=true)
+**0.1.7 · experimental** · [Plugin ZIP](dist/Carlton-0.1.7-KNL.zip?raw=true) · [carlton.knl](dist/carlton.knl?raw=true) · [Ten presets](dist/Carlton-10-Presets.zip?raw=true) · [Source ZIP](dist/Carlton-0.1.7-source.zip?raw=true)
 
 ## Install
 
@@ -25,16 +25,16 @@ Try mono in T2 for bass lines. Start with stock portamento at zero. Bring the cu
 
 ## Development
 
-0.1.6 rounds the diagonal tips, triangle corners and ripple ends at the exact stroke width. Audio and presets are unchanged. The detail below shows the earlier horizontal rail correction.
+0.1.7 draws six original signal shapes on the sliding noise panels. Hold Shift and turn the white encoder to bring them in from the edges. Audio and presets are unchanged. The detail below shows the earlier horizontal rail correction.
 
-![Green rail end detail](images/Carlton-0.1.6-rails.png)
+![Green rail end detail](images/Carlton-0.1.5-rails.png)
 
 - [Source, build and test notes](carlton/README.md) · [Checksums](SHA256SUMS) · [Individual sounds](synth/carlton)
 - [Browser study](prototype/index.html) · Open index.html locally with the other prototype files alongside it. The Web Audio approximation has its own amplitude response.
-- [Archive](archive) · Builds and sources from 0.1.0 to 0.1.5, motion studies and the original 09 prototype.
+- [Archive](archive) · Builds and sources from 0.1.0 to 0.1.6, motion studies and the original 09 prototype.
 
 Host checks cover loader consistency, display geometry, dry audio and patch structure. Timing, processor load, T2 and the full effects chain still need testing on the instrument.
 
 ## Credits
 
-Carlton by Nicolas Franck Pauly. Code under [GPL-3.0-or-later](LICENSE) with the OP-1 firmware permission in [NOTICE](NOTICE). The visual study uses fragments of [Ettore Sottsass’s laminate design](https://www.artsy.net/artwork/ettore-sottsass-laminate). The code licence does not grant rights to the original artwork.
+Carlton by Nicolas Franck Pauly. Code under [GPL-3.0-or-later](LICENSE) with the OP-1 firmware permission in [NOTICE](NOTICE). The screen takes inspiration from Ettore Sottsass’s Carlton bookcase. [panels.js](carlton/panels.js) generates the noise patterns without external image files.
