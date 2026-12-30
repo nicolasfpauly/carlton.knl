@@ -23,23 +23,6 @@ A synth for the original OP-1 running Hundekraft 3.4 beta 30. A single oscillato
 
 Try mono in T2 for bass lines. Start with stock portamento at zero. Bring the cutoff up slowly, then add resonance. For the cleanest test of amplitude, turn filter envelope depth down and use the T2 ADSR.
 
-## Bank 01
-
-| Sound | Character | T3 | Jackpot |
-| --- | --- | --- | --- |
-| 01 Plinth | Sub bass | Dry | Key → cutoff |
-| 02 Acid | Resonant bass | Delay | Beat → cutoff |
-| 03 Rubber | Pulse bass | Reverb | Key → filter decay |
-| 04 Chrome | Pluck | Delay | Bar → mix |
-| 05 Neon | Sliding lead | Delay | Tilt X → cutoff |
-| 06 Vellum | Soft pad | Reverb | Tilt Y → mix |
-| 07 Static | Noise percussion | Reverb | Beat → resonance |
-| 08 Dusk | Low pad | Reverb | Bar → cutoff |
-| 09 Snap | Short envelope | Dry | Off |
-| 10 Swell | Long envelope | Dry | Off |
-
-**T2 test** · Snap and Swell use identical engine settings with zero filter envelope depth. Hold the same note for three seconds on each patch, then release. Compare attack, sustained level and tail with master effects off. The firmware applies amplitude after Carlton renders. This comparison still needs confirmation on hardware.
-
 ## Development
 
 0.1.6 rounds the diagonal tips, triangle corners and ripple ends at the exact stroke width. Audio and presets are unchanged. The detail below shows the earlier horizontal rail correction.
