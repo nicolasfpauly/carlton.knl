@@ -41,17 +41,30 @@ static void init(void *scr){
 // Figma 733:11902. Centre at (160,37.03), scale 196/206.
 static int X(int x,int y){(void)y;return 160*1024+(((x-160*1024)*974)>>10);}
 static int Y(int y){return 37*1024+(((y-36*1024)*974)>>10);}
-static void stroke(void *r,op1_pt *a,op1_pt *b){
+// Use the stroke's transformed Q10 coordinates and width, without pixel rounding.
+// Closed paths contribute one cap per vertex, never one per incident edge.
+static void endcap(void *r,const op1_pt *p,int width,int ink){
+ capsule(r,p->x,p->x,p->y,width,0,ink);
+}
+static void stroke(void *r,op1_pt *a,op1_pt *b,int first,int last){
  a->x=X(a->x,a->y);a->y=Y(a->y);b->x=X(b->x,b->y);b->y=Y(b->y);
- op1_raster_line(r,a,b,4872,col[0]);
+ op1_raster_line(r,a,b,5*974,col[0]);
+ if(first)endcap(r,a,5*974,0);
+ if(last)endcap(r,b,5*974,0);
 }
 static void cap(void *r,int x,int y,int d,int hole,int i){
  round_mark(r,(X(x*1024,y*1024)+512)>>10,(Y(y*1024)+512)>>10,d,hole,i);
 }
 static void seg(void *r,int i,int x,int y,int u,int v,int w){
  op1_pt a={X(x*1024,y*1024),Y(y*1024)},b={X(u*1024,v*1024),Y(v*1024)};
- if(y==v && x<u){capsule(r,a.x,b.x,a.y,w*974,0,i);return;}
+ if(y==v){
+  capsule(r,x<u?a.x:b.x,x<u?b.x:a.x,a.y,w*974,0,i);
+  return;
+ }
  op1_raster_line(r,&a,&b,w*974,col[i]);
+ // The orange base already rounds its corners. Both white ends meet rails.
+ if(i==1 || (i==3 && y==106))endcap(r,&a,w*974,i);
+ if(i==1 && v==18)endcap(r,&b,w*974,i);
 }
 static int scale(int a,int n){return (a*n+16384)>>15;}
 // Smooth fixed-point ripple, including exact arm attachment points.
@@ -69,14 +82,15 @@ static void ripple(void *r,int cut,int tilt){
  while((cut||tilt!=16384)&&x<263){
   int u=x+step,v=blue(u,cut,tilt);
   int ext=step==2?480:0,ey=ext?((v-y)*ext>>11):0;
-  op1_pt start={x*1024-ext,y-ey},end={u*1024+ext,v+ey};
-  stroke(r,&start,&end);
+  op1_pt start={x*1024-(x==57?0:ext),y-(x==57?0:ey)};
+  op1_pt end={u*1024+(u==263?0:ext),v+(u==263?0:ey)};
+  stroke(r,&start,&end,x==57,u==263);
   x=u;y=v;
  }
  for(int j=-1;j<=1;j+=2){
   int at=160+j*68,tip=160+j*102,yy=blue(at,cut,tilt);
   op1_pt a={at*1024,yy},b={tip*1024,48*1024+((j*102*(tilt-16384)*10)>>10)};
-  stroke(r,&a,&b);
+  stroke(r,&a,&b,1,1);
 
  }
 }

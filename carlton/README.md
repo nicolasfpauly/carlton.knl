@@ -1,4 +1,4 @@
-# Carlton 0.1.5 · OP-1 original
+# Carlton 0.1.6 · OP-1 original
 Graphics revision only. Same audio code and preset format as 0.1.1. Figma 733:11902 supplies the shelf proportions and three cropped panels. The panels translate in and out with the noise parameter, without scaling or rotation. Two damped stages follow each control with a longer glide for noise. Only the high white rail and its supporting stem respond to notes. The pattern regions cover 8872 design pixels instead of 14168. The stock screen crops the lowest four rows on the 320 × 156 panel.
 Prototype T1 synth for Hundekraft 3.4 beta 30 (R246). Built for Blackfin BF524. No firmware image or patch required. Private study. No hardware or emulator validation yet.
 
@@ -35,7 +35,7 @@ cc -O2 -fsanitize=undefined -fno-sanitize-recover=undefined carlton/test_display
 metrics.py requires NumPy. The audio test writes ten mono signed 16-bit raw oscillator probes at 88200 Hz. generate.py emits coeff.h to stdout. Run python3 panels.py > marks.h from the source folder with ImageMagick convert available. These three packed 2-bit tiles are cropped from the Figma reference.
 
 ## Checks on the build host
-- 10,160 bytes packaged. SDK C and Python reference loader outputs agree at two test bases with mock service addresses. The required symbols are in kn_exports.c.
+- 10,448 bytes packaged. SDK C and Python reference loader outputs agree at two test bases with mock service addresses. The required symbols are in kn_exports.c.
 - 256 extreme control combinations, 16,777,216 generated samples, absolute peak 21,843. Undefined behaviour sanitiser passed. Host test supplies fixed velocity and bypasses the stock T2 multiplier. A 110 Hz probe shows the fundamental and 55 Hz sub.
 - 9,216 simulated display frames plus six previews. The 42-unit outer diameter annulus passed 2,475 placements across 320, 376 and 400 raster rows. At half coverage the two diameters differed by at most one pixel. The preview uses native capsule and ring code with an approximation of firmware line drawing for diagonals and the ripple.
 - Still to check on OG: CPU headroom, clicks, high resonance, note transitions and stolen voices, display joins and refresh, Shift persistence, modulation, T2 interaction. No hardware writing or GitHub publication.
@@ -45,8 +45,8 @@ Carlton studies by nfp. Code under GPL-3.0-or-later with OP-1 firmware permissio
 
 Run cc -O2 carlton/test_slide.c -lm -o slide-test followed by ./slide-test to check 33 forward and reverse positions on three raster sizes. The test generates simulated 320 × 160 PPM frames for the forward sweep and a 112-frame motion study. The mock approximates firmware strokes. A hardware visual check is still needed.
 
-## 0.1.5
-Horizontal rails use one continuous rounded stroke with a single subpixel coverage calculation. Free diagonal ends use firmware lines. No additional endpoint discs. Run cc -O2 carlton/test_rails.c -lm -o rails and ./rails. The isolated green rail has no increase in pixel coverage at either edge over 76 widths and three raster sizes.
+## 0.1.6
+Horizontal rails use one continuous rounded stroke with a single subpixel coverage calculation. Diagonal tips, triangle corners and ripple ends use the exact transformed stroke width and subpixel position. Each corner receives one round join. Run cc -O2 carlton/test_rails.c -lm -o rails and ./rails. The isolated green rail has no increase in pixel coverage at either edge over 76 widths and three raster sizes.
 The DSP source is identical to 0.1.4. T2 is applied by the host after render (synth_sdk/op1_plugin.h). The additional filter contour reads the native envelope and uses its own decay. Native T2 behaviour needs a device test.
 
 To rebuild the bank, run python3 carlton/bank.py "$HK" >bank.txt then cc -O2 carlton/test_bank.c -o bank and ./bank <bank.txt. The test uses three pitches per sound before T2, effects or LFO. See Bank.txt for the patch list.
