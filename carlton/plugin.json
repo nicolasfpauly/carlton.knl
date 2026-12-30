@@ -1,0 +1,8 @@
+{
+ "name":"carlton","kind":"synth","order":0,"author":"nfp",
+ "symbol":"ENGINE_carlton","loadable":true,"claims":[],
+ "sources":["carlton.c","display.c"],
+ "defaults":[0,16384,16384,16384],
+ "page2_defaults":[16384,9270,0],
+ "screen":{"svg":"carlton.svg","symbol":"SCREEN_carlton"}
+}

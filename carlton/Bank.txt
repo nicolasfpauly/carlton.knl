@@ -1,0 +1,19 @@
+CARLTON 01 / OP-1 OG / Hundekraft 3.4 beta 30
+
+Installer carlton.knl, jackpot.knl et reverb.knl avant la banque. Delay est natif.
+En mode disque (Shift + COM puis T3), copier les dix .aif dans synth/carlton/.
+Si carlton existe déjà, fusionner les fichiers sans remplacer les sons existants. Éjecter proprement et laisser le synthé réindexer les sons.
+
+01 plinth   Basse sub        Sec       Hauteur de note vers cutoff +20 %
+02 acid     Basse résonante  Delay     Beat vers cutoff +10 %
+03 rubber   Basse carrée     Reverb    Hauteur de note vers decay du filtre +20 %
+04 chrome   Pluck            Delay     Mesure vers mix +20 %
+05 neon     Lead glissé      Delay     Inclinaison X vers cutoff +20 %
+06 vellum   Nappe            Reverb    Inclinaison Y vers mix +20 %
+07 static   Bruit percussif  Reverb    Beat vers résonance +20 %
+08 dusk     Nappe grave      Reverb    Mesure vers cutoff +20 %
+09 snap     Test court       Sec       Jackpot désactivé
+10 swell    Test long        Sec       Jackpot désactivé
+
+09 et 10 ont les mêmes réglages T1, avec la profondeur d’enveloppe du filtre à zéro.
+Sans effet master, maintenir la même note trois secondes puis la relâcher. Comparer l’attaque, le niveau tenu et la queue. Pour isoler le sustain, choisir 10, mettre une attaque et un déclin courts dans T2, puis comparer le blanc à zéro et au maximum en rejouant la note.

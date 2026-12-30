@@ -1,0 +1,31 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Carlton / 09</title><style>
+*{box-sizing:border-box}body{margin:0;background:#171719;color:#f4f4f1;display:grid;place-items:center;min-height:100svh;font:14px monospace}main{width:min(94vw,740px,110vh);padding:20px 0}header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font:900 clamp(24px,5vw,44px) Arial;letter-spacing:-.06em;margin:0}button{font:inherit;color:inherit;background:none;border:1px solid #666;border-radius:30px;padding:10px 14px;cursor:pointer}button[aria-pressed=true]{background:#eee;color:#161616}canvas{width:100%;display:block;background:black;margin-top:18px}section{display:flex;background:#323335;padding:3% 0;margin-bottom:18px}article{width:25%;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:ns-resize;font-size:clamp(11px,2vw,16px)}i{margin:4px auto 12px;display:block;width:45%;aspect-ratio:1;border:4px solid;border-radius:50%}i:before{content:'';display:block;width:4px;background:currentColor;height:36%;margin:auto}small{font-size:12px;color:#bbb;line-height:1.6}output{display:block;margin-top:5px}button:focus-visible,article:focus-visible{outline:2px solid white}</style><main><header><h1>CARLTON / 09</h1><div><button id=auto>Play</button> <button id=reset>Reset</button></div></header><canvas width=960 height=480 aria-label="Carlton filter"></canvas><section></section><footer><small>Drag up or down · Scroll · Arrow keys</small><button id=pattern aria-pressed=false>Bacterio</button></footer></main><script>
+function sculpture(v,L,R){
+const [b,g,w,o]=v,A=64+78*b,F=7+56*b,D=16+68*g,H=66-50*w,T=61-44*o,S=48+74*o
+L(2,'Spine',160,139,160,H);L(2,'Crown',121,H,199,H);L(2,'Foot',113,139,207,139)
+L(0,'Beam',160-A,104,160+A,104);L(1,'Shelf',85,65,235,65)
+for(let j of [-1,1]){
+L(0,'Arm'+j,160+j*A*.66,104,160+j*(A*.66+F*.8),48)
+L(1,'Brace'+j,160,104,160+j*D,18)
+let X=160+j*S;L(3,'Left'+j,X-23,138,X,105);L(3,'Right'+j,X,105,X+23,138);L(3,'Base'+j,X-23,138,X+23,138)}
+R(3,'Sun',160,T,Math.min(20,T-4))}
+
+const q=s=>document.querySelector(s),ctx=q('canvas').getContext('2d'),col=['#55a8ff','#4fe18a','#f4f4f1','#ff784e'],init=[.5,.5,.6,.56],v=init.slice(),auto=q('#auto'),pat=q('#pattern')
+let play=false,start=0,pattern=false
+ctx.scale(3,3)
+function stop(){play=false;auto.innerText='Play'}
+function change(i,n){stop();v[i]=Math.max(0,Math.min(1,n));draw()}
+const knobs=['cutoff','resonance','envelope','decay'].map((name,i)=>{
+let a=document.createElement('article');a.tabIndex=0;a.setAttribute('role','slider');a.setAttribute('aria-label',name);a.setAttribute('aria-valuemin',0);a.setAttribute('aria-valuemax',100);a.style.color=col[i];a.innerHTML='<i></i>'+name+'<output></output>';q('section').append(a)
+let y,base;a.onpointerdown=e=>{stop();a.setPointerCapture(e.pointerId);y=e.clientY;base=v[i]};a.onpointermove=e=>{if(a.hasPointerCapture(e.pointerId))change(i,base+(y-e.clientY)/135)}
+a.onwheel=e=>{e.preventDefault();change(i,v[i]-e.deltaY/700)}
+a.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();change(i,v[i]+(/Up|Right/.test(e.key)?.025:-.025))}}
+a.ondblclick=()=>change(i,init[i]);return a})
+function draw(){ctx.clearRect(0,0,320,160);ctx.lineCap='round'
+if(pattern){ctx.strokeStyle='#817d91';ctx.lineWidth=2;for(let i=0;i<32;i++){ctx.save();ctx.translate([9,25,295,311][i%4],10+20*Math.floor(i/4));ctx.rotate(i*37+v[1]*3);ctx.beginPath();ctx.moveTo(-6,3);ctx.quadraticCurveTo(-3,-5,0,0);ctx.quadraticCurveTo(3,5,6,-3);ctx.stroke();ctx.restore()}}
+ctx.lineWidth=4;sculpture(v,(i,n,x,y,a,b)=>{ctx.strokeStyle=col[i];ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()},(i,n,x,y,r)=>{ctx.strokeStyle=col[i];ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke()})
+knobs.forEach((a,i)=>{a.firstChild.style.transform='rotate('+(v[i]*270-135)+'deg)';a.lastChild.value=Math.round(v[i]*100);a.setAttribute('aria-valuenow',Math.round(v[i]*100))})}
+function tick(now){if(!play)return;let t=(now-start)/2600%6,k=Math.floor(t),f=t-k;v.forEach((_,i)=>{let target=(1-Math.cos(f*Math.PI*2))/2;v[i]=k===i?f<.25?init[i]*(1-Math.sin(f*6.283)):f<.75?(1-Math.sin(f*6.283))/2:init[i]-(1-init[i])*Math.sin(f*6.283):k>=4?init[i]+Math.sin(f*6.283)*(k===4?1:(i%2?-1:1))*.39:init[i]});draw();requestAnimationFrame(tick)}
+auto.onclick=()=>{if(play)return stop();start=performance.now();play=true;auto.innerText='Pause';requestAnimationFrame(tick)}
+q('#reset').onclick=()=>{stop();init.forEach((a,i)=>v[i]=a);draw()};pat.onclick=()=>{pattern=!pattern;pat.setAttribute('aria-pressed',pattern);draw()};draw()
+</script></html>
