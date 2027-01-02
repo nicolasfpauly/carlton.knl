@@ -1,6 +1,13 @@
 # Carlton
 
-A synth for the original OP-1 running Hundekraft 3.4 beta 30. A single oscillator blends saw and pulse with a sub octave and noise, then feeds a resonant four-pole filter. The sound takes its cue from the SH-101. The screen borrows its silhouette from Ettore Sottsass’s Carlton.
+## Beta 35 review
+
+Original OP-1 · HK 3.4 beta 35 · Blackfin GCC 7.3.0. Local SDK checks only. Hardware testing pending.
+
+- [carlton.knl](dist/carlton.knl?raw=true) · 9,810 bytes of RAM
+
+
+A synth for the original OP-1 running Hundekraft 3.4 beta 35. A single oscillator blends saw and pulse with a sub octave and noise, then feeds a resonant four-pole filter. The sound takes its cue from the SH-101. The screen borrows its silhouette from Ettore Sottsass’s Carlton.
 
 <img src="images/carlton.gif" width="640" alt="Carlton screen simulation showing the noise panels sliding in and the blue rail turning into a wave">
 
